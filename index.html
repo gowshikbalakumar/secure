@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure UI</title>
+
+<style>
+:root {
+    --bg: #050505;
+    --card: #0a0a0a;
+    --neon: #00ffcc;
+    --text: #eaeaea;
+}
+
+body {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(0,255,204,0.15);
+    width: 320px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: black;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    border-radius: 6px;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: var(--neon);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Links */
+a {
+    color: var(--neon);
+    cursor: pointer;
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Hidden sections */
+.hidden {
+    display: none;
+}
+
+/* Dashboard */
+.dashboard {
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="loginPage">
+        <h2>Login</h2>
+        <input id="loginUser" placeholder="Username">
+        <input id="loginPass" type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <a onclick="showRegister()">Create Account</a>
+    </div>
+
+    <div id="registerPage" class="hidden">
+        <h2>Register</h2>
+        <input id="regUser" placeholder="Username">
+        <input id="regPass" type="password" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <a onclick="showLogin()">Back to Login</a>
+    </div>
+
+    <div id="dashboard" class="hidden dashboard">
+        <h2>Welcome 🚀</h2>
+        <p id="userDisplay"></p>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+</div>
+
+<script>
+// Simulated storage (NOT secure, demo only)
+let fakeDB = {};
+
+function showRegister() {
+    loginPage.classList.add("hidden");
+    registerPage.classList.remove("hidden");
+}
+
+function showLogin() {
+    registerPage.classList.add("hidden");
+    loginPage.classList.remove("hidden");
+}
+
+
+function register() {
+    const user = regUser.value.trim();
+    const pass = regPass.value;
+
+    if (user.length < 3 || pass.length < 6) {
+        alert("Username ≥3 chars, Password ≥6 chars");
+        return;
+    }
+
+    if (fakeDB[user]) {
+        alert("User already exists");
+        return;
+    }
+
+    // ⚠️ FRONTEND ONLY (no hashing here)
+    fakeDB[user] = pass;
+
+    alert("Registered! Now login.");
+    showLogin();
+}
+
+function login() {
+    const user = loginUser.value.trim();
+    const pass = loginPass.value;
+
+    if (!fakeDB[user] || fakeDB[user] !== pass) {
+        alert("Invalid credentials");
+        return;
+    }
+
+    loginPage.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    userDisplay.innerText = "User: " + user;
+}
+
+
+function logout() {
+    dashboard.classList.add("hidden");
+    loginPage.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
